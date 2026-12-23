@@ -61,7 +61,10 @@ jobs:
     with:
       output: image
       push: true
-      platforms: linux/amd64
+      # Each platform builds natively on its own runner (the workflow's default
+      # runner mapping sends linux/arm* to ubuntu-*-arm), then they're merged
+      # into one multi-arch manifest
+      platforms: linux/amd64,linux/arm64
       meta-images: |
         ${{ vars.SHARED_WIF_LOCATON }}-docker.pkg.dev/${{ vars.SHARED_WIF_PROJECT }}/${{ vars.SHARED_WIF_REPO }}/${{ github.event.repository.name }}
         ghcr.io/battelleecology/${{ github.event.repository.name }}

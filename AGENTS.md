@@ -47,10 +47,11 @@ Each version has exactly one source, and CI reads them from there:
 - Renovate (`.github/renovate.json5`) groups Alpine, uv, Python and kea-exporter into one
   `image` PR, groups GitHub Actions into another, and automerges each once its PR build
   passes (`platformAutomerge: false`, because the org ruleset requires no status checks).
-- `.github/workflows/docker-publish.yml` builds with `docker/github-builder` (linux/amd64)
-  and pushes to GCP Artifact Registry (WIF) and ghcr.io. Builds of `main` are tagged
-  `v<kea-exporter>-alpine<alpine>` and `v<kea-exporter>`; version tags need the `v`
-  prefix to survive the shared registry's cleanup rules.
+- `.github/workflows/docker-publish.yml` builds with `docker/github-builder`
+  (linux/amd64 and linux/arm64, each on a native runner) and pushes to GCP Artifact
+  Registry (WIF) and ghcr.io. Builds of `main` are tagged `v<kea-exporter>-alpine<alpine>`
+  and `v<kea-exporter>`; version tags need the `v` prefix to survive the shared
+  registry's cleanup rules.
 - After a `main` build, the `tag` job tags the repo `v<kea-exporter>-alpine<alpine>` via
   `gh api`, skipping tags that already exist. Nobody tags by hand.
 - `GITHUB_TOKEN` can't create a tag on a commit that changes `.github/workflows/`
